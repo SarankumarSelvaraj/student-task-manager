@@ -29,7 +29,7 @@ type ProfileValues = z.infer<typeof profileSchema>
 type PasswordValues = z.infer<typeof passwordSchema>
 
 const inputClass =
-  'mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100'
+  'mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100'
 
 export function ProfilePage() {
   const { user, updateUser } = useAuth()
@@ -72,14 +72,14 @@ export function ProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-indigo-700">Account settings</p>
+        <p className="text-sm font-medium text-teal-700">Account settings</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Profile</h1>
         <p className="mt-2 text-sm text-slate-500">Manage your personal information and sign-in security.</p>
       </div>
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <div className="mb-6 flex items-center gap-4 border-b border-slate-100 pb-5">
-          <div className="flex size-14 items-center justify-center rounded-full bg-indigo-100 text-lg font-bold text-indigo-700">
+          <div className="flex size-14 items-center justify-center rounded-full bg-teal-100 text-lg font-bold text-teal-700">
             {user ? initials(user.name) : <UserRound size={23} />}
           </div>
           <div>
@@ -107,7 +107,7 @@ export function ProfilePage() {
             </label>
           </div>
           <button
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
             disabled={isSavingProfile}
             type="submit"
           >

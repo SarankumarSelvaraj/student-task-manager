@@ -2,7 +2,7 @@ import {
   BarChart3,
   CalendarDays,
   CheckSquare,
-  GraduationCap,
+  Compass,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -19,7 +19,7 @@ import { initials } from '../utils/format'
 const navigation = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
   { to: '/tasks', label: 'My tasks', Icon: CheckSquare },
-  { to: '/assignments', label: 'Assignments', Icon: GraduationCap },
+  { to: '/assignments', label: 'Assignments', Icon: Compass },
   { to: '/calendar', label: 'Calendar', Icon: CalendarDays },
   { to: '/analytics', label: 'Analytics', Icon: BarChart3 },
 ]
@@ -42,11 +42,11 @@ export function AppLayout() {
   const sidebar = (
     <div className="flex h-full flex-col bg-white">
       <div className="flex h-[76px] items-center gap-3 border-b border-slate-100 px-6">
-        <div className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-          <GraduationCap aria-hidden="true" size={22} />
+        <div className="flex size-10 items-center justify-center rounded-xl bg-teal-600 text-white">
+          <Compass aria-hidden="true" size={22} />
         </div>
         <div>
-          <p className="text-sm font-bold tracking-tight text-slate-900">Studyspace</p>
+          <p className="text-sm font-bold tracking-tight text-slate-900">Taskora</p>
           <p className="text-xs text-slate-500">Student planner</p>
         </div>
         <button
@@ -68,7 +68,7 @@ export function AppLayout() {
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                 isActive
-                  ? 'bg-indigo-50 text-indigo-700'
+                  ? 'bg-teal-50 text-teal-700'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`
             }
@@ -86,7 +86,7 @@ export function AppLayout() {
         <NavLink
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-              isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50'
+              isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:bg-slate-50'
             }`
           }
           onClick={() => setMenuOpen(false)}
@@ -96,7 +96,7 @@ export function AppLayout() {
           Profile
         </NavLink>
         <div className="mt-4 flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
             {user ? initials(user.name) : 'ST'}
           </div>
           <div className="min-w-0 flex-1">
@@ -141,8 +141,8 @@ export function AppLayout() {
           >
             <Menu size={21} />
           </button>
-          <span className="ml-3 text-sm font-bold text-slate-900">Studyspace</span>
-          <span className="ml-auto flex size-8 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
+          <span className="ml-3 text-sm font-bold text-slate-900">Taskora</span>
+          <span className="ml-auto flex size-8 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
             {user ? initials(user.name) : 'ST'}
           </span>
         </header>

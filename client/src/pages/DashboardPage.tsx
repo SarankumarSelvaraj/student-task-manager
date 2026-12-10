@@ -33,7 +33,7 @@ import { getErrorMessage } from '../services/api'
 import type { AnalyticsOverview, DashboardStats, Task } from '../types/api'
 import { formatDate } from '../utils/format'
 
-const chartColors = ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6']
+const chartColors = ['#0f766e', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#f59e0b']
 
 function SubjectTooltip({
   active,
@@ -91,8 +91,8 @@ function TaskLine({ task }: { task: Task }) {
       <span
         className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
           task.category === 'Assignment'
-            ? 'bg-violet-50 text-violet-700'
-            : 'bg-indigo-50 text-indigo-700'
+            ? 'bg-amber-50 text-amber-700'
+            : 'bg-teal-50 text-teal-700'
         }`}
       >
         {task.category === 'Assignment' ? <BookOpenCheck size={17} /> : <ListTodo size={17} />}
@@ -168,7 +168,7 @@ export function DashboardPage() {
   }
 
   const cards = [
-    { label: 'Total tasks', value: stats.total, helper: 'Across your coursework', Icon: ListTodo, tint: 'bg-indigo-50 text-indigo-700' },
+    { label: 'Total tasks', value: stats.total, helper: 'Across your coursework', Icon: ListTodo, tint: 'bg-teal-50 text-teal-700' },
     { label: 'Pending', value: stats.pending, helper: 'Ready to get started', Icon: CircleDashed, tint: 'bg-slate-100 text-slate-600' },
     { label: 'In progress', value: stats.inProgress, helper: 'Currently underway', Icon: Clock3, tint: 'bg-blue-50 text-blue-700' },
     { label: 'Completed', value: stats.completed, helper: 'Work you have finished', Icon: CheckCircle2, tint: 'bg-emerald-50 text-emerald-700' },
@@ -180,14 +180,14 @@ export function DashboardPage() {
     <div className="space-y-7">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-medium text-indigo-700">Your study space</p>
+          <p className="text-sm font-medium text-teal-700">Your study space</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Good to see you, {user?.name.split(' ')[0]}.
           </h1>
           <p className="mt-2 text-sm text-slate-500">Here’s a clear view of what needs your attention.</p>
         </div>
         <button
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
           onClick={() => navigate('/tasks?add=1')}
           type="button"
         >
@@ -222,8 +222,8 @@ export function DashboardPage() {
                 <AreaChart data={analytics.weeklyCompletion} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
                   <defs>
                     <linearGradient id="completedFill" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0%" stopColor="#4f46e5" stopOpacity={0.2} />
-                      <stop offset="100%" stopColor="#4f46e5" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#0f766e" stopOpacity={0.2} />
+                      <stop offset="100%" stopColor="#0f766e" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="#eef2f7" strokeDasharray="4 4" vertical={false} />
@@ -241,7 +241,7 @@ export function DashboardPage() {
                     labelFormatter={(value) => formatDate(String(value))}
                     contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
                   />
-                  <Area dataKey="completed" fill="url(#completedFill)" stroke="#4f46e5" strokeWidth={2.5} type="monotone" />
+                  <Area dataKey="completed" fill="url(#completedFill)" stroke="#0f766e" strokeWidth={2.5} type="monotone" />
                 </AreaChart>
               </ResponsiveContainer>
             )}
@@ -316,7 +316,7 @@ export function DashboardPage() {
               <h2 className="font-semibold text-slate-900">Upcoming deadlines</h2>
               <p className="mt-1 text-xs text-slate-500">The next items on your schedule</p>
             </div>
-            <Link className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900" to="/tasks">
+            <Link className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900" to="/tasks">
               View tasks <ArrowRight size={14} />
             </Link>
           </div>
@@ -328,7 +328,7 @@ export function DashboardPage() {
             <EmptyState
               action={
                 <button
-                  className="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-700"
                   onClick={() => navigate('/tasks?add=1')}
                   type="button"
                 >
@@ -347,7 +347,7 @@ export function DashboardPage() {
               <h2 className="font-semibold text-slate-900">Recently added</h2>
               <p className="mt-1 text-xs text-slate-500">Your latest tasks and assignments</p>
             </div>
-            <Target className="text-indigo-600" size={19} />
+            <Target className="text-teal-600" size={19} />
           </div>
           {recent.length ? (
             <div className="divide-y divide-slate-100">

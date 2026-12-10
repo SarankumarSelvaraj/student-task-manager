@@ -18,7 +18,7 @@ import { getAnalytics } from '../services/taskService'
 import type { AnalyticsOverview } from '../types/api'
 import { formatDate } from '../utils/format'
 
-const colors = ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6']
+const colors = ['#0f766e', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#f59e0b']
 
 export function AnalyticsPage() {
   const [analytics, setAnalytics] = useState<AnalyticsOverview | null>(null)
@@ -54,21 +54,21 @@ export function AnalyticsPage() {
 
   const statusData = [
     { name: 'Completed', value: analytics.statusDistribution.completed, color: '#10b981' },
-    { name: 'In progress', value: analytics.statusDistribution.inProgress, color: '#3b82f6' },
+    { name: 'In progress', value: analytics.statusDistribution.inProgress, color: '#14b8a6' },
     { name: 'Pending', value: analytics.statusDistribution.pending, color: '#94a3b8' },
   ]
 
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-indigo-700">Your progress</p>
+        <p className="text-sm font-medium text-teal-700">Your progress</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Analytics</h1>
         <p className="mt-2 text-sm text-slate-500">Understand your workload and celebrate what you’ve completed.</p>
       </div>
 
       <section className="grid gap-4 sm:grid-cols-3">
         <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
             <ChartNoAxesCombined size={19} />
           </span>
           <p className="mt-4 text-sm text-slate-500">Overall completion</p>
@@ -117,7 +117,7 @@ export function AnalyticsPage() {
                     labelFormatter={(value) => formatDate(String(value))}
                     contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
                   />
-                  <Bar dataKey="completed" fill="#4f46e5" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="completed" fill="#0f766e" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

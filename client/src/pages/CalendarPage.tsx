@@ -83,7 +83,7 @@ export function CalendarPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-sm font-medium text-indigo-700">Plan ahead</p>
+        <p className="text-sm font-medium text-teal-700">Plan ahead</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Calendar</h1>
         <p className="mt-2 text-sm text-slate-500">See tasks and assignment deadlines by date.</p>
       </div>
@@ -144,7 +144,7 @@ export function CalendarPage() {
                   aria-label={`${formatDate(`${key}T00:00:00`)}${dayTasks.length ? `, ${dayTasks.length} items` : ''}`}
                   aria-pressed={isSelected}
                   className={`min-h-[86px] border-b border-r border-slate-100 p-1.5 text-left transition sm:min-h-[112px] sm:p-2 ${
-                    isSelected ? 'bg-indigo-50/70' : 'hover:bg-slate-50'
+                    isSelected ? 'bg-teal-50/70' : 'hover:bg-slate-50'
                   } ${isCurrentMonth ? '' : 'bg-slate-50/50'}`}
                   key={key}
                   onClick={() => setSelectedDay(key)}
@@ -153,7 +153,7 @@ export function CalendarPage() {
                   <span
                     className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-medium ${
                       isToday
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-teal-600 text-white'
                         : isCurrentMonth
                           ? 'text-slate-700'
                           : 'text-slate-300'
@@ -166,8 +166,8 @@ export function CalendarPage() {
                       <span
                         className={`block truncate rounded px-1.5 py-1 text-[10px] font-medium sm:text-[11px] ${
                           task.category === 'Assignment'
-                            ? 'bg-violet-100 text-violet-800'
-                            : 'bg-indigo-100 text-indigo-800'
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-teal-100 text-teal-800'
                         }`}
                         key={task._id}
                       >
@@ -197,15 +197,15 @@ export function CalendarPage() {
               <p className="mt-1 text-xs text-slate-500">Tasks scheduled for this date</p>
             </div>
             <div className="flex gap-3 text-xs text-slate-500">
-              <span className="flex items-center gap-1.5"><i className="size-2 rounded-full bg-indigo-500" />Task</span>
-              <span className="flex items-center gap-1.5"><i className="size-2 rounded-full bg-violet-500" />Assignment</span>
+              <span className="flex items-center gap-1.5"><i className="size-2 rounded-full bg-teal-500" />Task</span>
+              <span className="flex items-center gap-1.5"><i className="size-2 rounded-full bg-amber-500" />Assignment</span>
             </div>
           </div>
           {selectedTasks.length ? (
             <div className="divide-y divide-slate-100">
               {selectedTasks.map((task) => (
                 <article className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center" key={task._id}>
-                  <span className={`size-2 rounded-full ${task.category === 'Assignment' ? 'bg-violet-500' : 'bg-indigo-500'}`} />
+                  <span className={`size-2 rounded-full ${task.category === 'Assignment' ? 'bg-amber-500' : 'bg-teal-500'}`} />
                   <div className="min-w-0 flex-1">
                     <h3 className="font-semibold text-slate-800">{task.title}</h3>
                     <p className="mt-1 text-sm text-slate-500">{task.subject} · {task.category}</p>

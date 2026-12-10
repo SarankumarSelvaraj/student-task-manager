@@ -18,7 +18,7 @@ const taskFormSchema = z.object({
 type TaskFormValues = z.infer<typeof taskFormSchema>
 
 const fieldClass =
-  'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100'
+  'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100'
 
 export function TaskFormModal({
   task,
@@ -89,7 +89,7 @@ export function TaskFormModal({
       >
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <p className="text-sm font-medium text-indigo-700">
+            <p className="text-sm font-medium text-teal-700">
               {category === 'Assignment' ? 'Academic work' : 'Your task list'}
             </p>
             <h2 className="mt-1 text-xl font-bold text-slate-900" id="task-form-title">
@@ -165,7 +165,7 @@ export function TaskFormModal({
               Cancel
             </button>
             <button
-              className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
               disabled={isSubmitting}
               type="submit"
             >
