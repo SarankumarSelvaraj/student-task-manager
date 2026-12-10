@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, GraduationCap } from 'lucide-react'
+import { ArrowRight, Compass } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
@@ -15,7 +15,7 @@ const loginSchema = z.object({
 type LoginValues = z.infer<typeof loginSchema>
 
 const inputClass =
-  'mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100'
+  'mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-400 focus:ring-4 focus:ring-teal-100'
 
 export function LoginPage() {
   const { login } = useAuth()
@@ -42,8 +42,8 @@ export function LoginPage() {
       subtitle="Sign in to pick up where you left off."
       footer={
         <>
-          New to Studyspace?{' '}
-          <Link className="font-semibold text-indigo-700 hover:text-indigo-800" to="/register">
+          New to Taskora?{' '}
+          <Link className="font-semibold text-teal-700 hover:text-teal-800" to="/register">
             Create an account
           </Link>
         </>
@@ -73,7 +73,7 @@ export function LoginPage() {
           {errors.password ? <span className="mt-1 block text-xs text-rose-600">{errors.password.message}</span> : null}
         </label>
         <button
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 disabled:opacity-60"
           disabled={isSubmitting}
           type="submit"
         >
@@ -100,11 +100,11 @@ export function AuthFrame({
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <Link aria-label="Studyspace home" className="flex items-center gap-3" to="/">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-              <GraduationCap size={23} />
+          <Link aria-label="Taskora home" className="flex items-center gap-3" to="/">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
+              <Compass size={23} />
             </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">Studyspace</span>
+            <span className="text-lg font-bold tracking-tight text-slate-900">Taskora</span>
           </Link>
         </div>
         <section className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
