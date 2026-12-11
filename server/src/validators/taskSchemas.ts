@@ -17,6 +17,7 @@ const taskFields = {
 
 export const createTaskSchema = z.object({
   ...taskFields,
+  description: z.string().trim().max(4000).default(''),
   category: z.enum(TASK_CATEGORIES).default('Task'),
   priority: z.enum(TASK_PRIORITIES).default('Medium'),
   status: z.enum(TASK_STATUSES).default('Pending'),
