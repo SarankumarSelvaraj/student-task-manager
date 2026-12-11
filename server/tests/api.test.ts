@@ -82,17 +82,24 @@ test('state-changing requests reject a different browser origin', async () => {
   assert.equal(body.error.message, 'Request origin is not allowed.')
 })
 
-test('task deadlines accept ISO dates and reject null values', () => {
+test('task creation accepts an empty optional description and an ISO date', () => {
   const validTask = createTaskSchema.safeParse({
-    title: 'Submit lab report',
-    dueDate: '2026-12-11',
+    title: 'Python Assignment 1',
+    description: '',
+    subject: 'Python',
+    dueDate: '2026-12-24',
     category: 'Assignment',
+    priority: 'Medium',
+    status: 'Pending',
   })
   const invalidTask = createTaskSchema.safeParse({
-    title: 'Submit lab report',
+    title: 'Python Assignment 1',
     dueDate: null,
   })
 
   assert.equal(validTask.success, true)
+  if (validTask.success) {
+    assert.equal(validTask.data.description, '')
+  }
   assert.equal(invalidTask.success, false)
 })
