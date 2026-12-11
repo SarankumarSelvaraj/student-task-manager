@@ -82,10 +82,10 @@ export function CalendarPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-teal-700">Plan ahead</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Calendar</h1>
-        <p className="mt-2 text-sm text-slate-500">See tasks and assignment deadlines by date.</p>
+      <div className="page-heading">
+        <p className="eyebrow">Plan ahead</p>
+        <h1 className="page-title">Calendar</h1>
+        <p className="page-subtitle">See tasks and assignment deadlines by date.</p>
       </div>
 
       {loading ? (
@@ -96,7 +96,7 @@ export function CalendarPage() {
           <p className="mt-1">{error}</p>
         </div>
       ) : (
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-900/[0.02]">
+        <section className="surface-card overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-6">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">{monthLabel}</h2>
@@ -143,7 +143,7 @@ export function CalendarPage() {
                 <button
                   aria-label={`${formatDate(`${key}T00:00:00`)}${dayTasks.length ? `, ${dayTasks.length} items` : ''}`}
                   aria-pressed={isSelected}
-                  className={`min-h-[86px] border-b border-r border-slate-100 p-1.5 text-left transition sm:min-h-[112px] sm:p-2 ${
+                  className={`calendar-day min-h-[86px] border-b border-r border-slate-100 p-1.5 text-left transition sm:min-h-[112px] sm:p-2 ${
                     isSelected ? 'bg-teal-50/70' : 'hover:bg-slate-50'
                   } ${isCurrentMonth ? '' : 'bg-slate-50/50'}`}
                   key={key}
@@ -188,7 +188,7 @@ export function CalendarPage() {
       )}
 
       {!loading && !error ? (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.02] sm:p-6">
+        <section className="surface-card p-5 sm:p-6">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="font-semibold text-slate-900">

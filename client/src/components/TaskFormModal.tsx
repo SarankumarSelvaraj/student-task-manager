@@ -17,8 +17,7 @@ const taskFormSchema = z.object({
 
 type TaskFormValues = z.infer<typeof taskFormSchema>
 
-const fieldClass =
-  'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-400 focus:ring-4 focus:ring-teal-100'
+const fieldClass = 'task-field mt-1.5 text-sm'
 
 export function TaskFormModal({
   task,
@@ -84,7 +83,7 @@ export function TaskFormModal({
       <section
         aria-labelledby="task-form-title"
         aria-modal="true"
-        className="my-auto w-full max-w-xl rounded-2xl bg-white p-6 shadow-xl sm:p-8"
+        className="task-modal my-auto w-full max-w-xl bg-white p-6 sm:p-8"
         role="dialog"
       >
         <div className="mb-6 flex items-start justify-between">
@@ -165,7 +164,7 @@ export function TaskFormModal({
               Cancel
             </button>
             <button
-              className="rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="primary-button px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
               disabled={isSubmitting}
               type="submit"
             >

@@ -18,7 +18,7 @@ import { getAnalytics } from '../services/taskService'
 import type { AnalyticsOverview } from '../types/api'
 import { formatDate } from '../utils/format'
 
-const colors = ['#0f766e', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#f59e0b']
+const colors = ['#287147', '#76a85d', '#8aaf9a', '#d39b54', '#c67564', '#7692a4']
 
 export function AnalyticsPage() {
   const [analytics, setAnalytics] = useState<AnalyticsOverview | null>(null)
@@ -53,35 +53,35 @@ export function AnalyticsPage() {
   }
 
   const statusData = [
-    { name: 'Completed', value: analytics.statusDistribution.completed, color: '#10b981' },
-    { name: 'In progress', value: analytics.statusDistribution.inProgress, color: '#14b8a6' },
-    { name: 'Pending', value: analytics.statusDistribution.pending, color: '#94a3b8' },
+    { name: 'Completed', value: analytics.statusDistribution.completed, color: '#287147' },
+    { name: 'In progress', value: analytics.statusDistribution.inProgress, color: '#76a85d' },
+    { name: 'Pending', value: analytics.statusDistribution.pending, color: '#aab7ad' },
   ]
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-teal-700">Your progress</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Analytics</h1>
-        <p className="mt-2 text-sm text-slate-500">Understand your workload and celebrate what you’ve completed.</p>
+      <div className="page-heading">
+        <p className="eyebrow">Your progress</p>
+        <h1 className="page-title">Analytics</h1>
+        <p className="page-subtitle">Understand your workload and celebrate what you’ve completed.</p>
       </div>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <article className="surface-card surface-card-hover p-5">
           <span className="flex size-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
             <ChartNoAxesCombined size={19} />
           </span>
           <p className="mt-4 text-sm text-slate-500">Overall completion</p>
           <p className="mt-1 text-3xl font-bold text-slate-900">{analytics.completionPercentage}%</p>
         </article>
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <article className="surface-card surface-card-hover p-5">
           <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
             <CircleCheck size={19} />
           </span>
           <p className="mt-4 text-sm text-slate-500">Tasks completed</p>
           <p className="mt-1 text-3xl font-bold text-slate-900">{analytics.completedVsPending.completed}</p>
         </article>
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <article className="surface-card surface-card-hover p-5">
           <span className="flex size-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
             <ListTodo size={19} />
           </span>
@@ -91,7 +91,7 @@ export function AnalyticsPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-2">
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <h2 className="font-semibold text-slate-900">Weekly completion</h2>
           <p className="mt-1 text-xs text-slate-500">Completed tasks each day over the past week</p>
           <div className="mt-4 h-72">
@@ -124,7 +124,7 @@ export function AnalyticsPage() {
           </div>
         </article>
 
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <h2 className="font-semibold text-slate-900">Status breakdown</h2>
           <p className="mt-1 text-xs text-slate-500">A snapshot of your active workload</p>
           <div className="mt-4 flex min-h-72 items-center">
@@ -160,7 +160,7 @@ export function AnalyticsPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-2">
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <h2 className="font-semibold text-slate-900">Subject distribution</h2>
           <p className="mt-1 text-xs text-slate-500">Tasks grouped by subject</p>
           {analytics.subjectDistribution.length ? (
@@ -189,7 +189,7 @@ export function AnalyticsPage() {
           )}
         </article>
 
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <h2 className="font-semibold text-slate-900">Priority distribution</h2>
           <p className="mt-1 text-xs text-slate-500">How your tasks are prioritized</p>
           <div className="mt-5 space-y-4">

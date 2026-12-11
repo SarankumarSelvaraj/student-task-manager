@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, Compass } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, Compass, Sparkles } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
@@ -14,8 +14,7 @@ const loginSchema = z.object({
 
 type LoginValues = z.infer<typeof loginSchema>
 
-const inputClass =
-  'mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-400 focus:ring-4 focus:ring-teal-100'
+const inputClass = 'auth-input mt-1.5 text-sm placeholder:text-slate-400'
 
 export function LoginPage() {
   const { login } = useAuth()
@@ -73,7 +72,7 @@ export function LoginPage() {
           {errors.password ? <span className="mt-1 block text-xs text-rose-600">{errors.password.message}</span> : null}
         </label>
         <button
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 disabled:opacity-60"
+          className="primary-button flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-semibold disabled:opacity-60"
           disabled={isSubmitting}
           type="submit"
         >
@@ -97,26 +96,45 @@ export function AuthFrame({
   children: React.ReactNode
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-8 flex justify-center">
-          <Link aria-label="Taskora home" className="flex items-center gap-3" to="/">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
-              <Compass size={23} />
+    <main className="auth-page">
+      <aside className="auth-aside">
+        <Link aria-label="Taskora home" className="auth-brand flex w-fit items-center gap-3" to="/">
+          <span className="app-brand-mark"><Compass size={21} /></span>
+          <span>
+            <span className="block text-base font-bold tracking-[-0.04em] text-white">Taskora</span>
+            <span className="mt-0.5 block text-[9px] font-semibold tracking-[0.14em] text-[#9daf9f]">STUDENT PLANNER</span>
+          </span>
+        </Link>
+        <div className="auth-aside-content">
+          <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.16em] text-[#d5e89f]">
+            <Sparkles size={15} /> Study with intention
+          </p>
+          <h2 className="auth-aside-title">Make room for what matters.</h2>
+          <p className="auth-aside-copy">Bring your coursework, deadlines, and daily plans into one thoughtful space. Take it one clear step at a time.</p>
+          <div className="auth-stat">
+            <span className="grid size-9 place-items-center rounded-xl bg-[#d5e89f]/15 text-[#d5e89f]"><BookOpenCheck size={18} /></span>
+            <span>
+              <span className="block text-sm font-semibold text-[#f1f6ec]">Your study plan, in one place</span>
+              <span className="mt-0.5 block text-[11px] text-[#a9bcae]">Tasks · assignments · progress</span>
             </span>
-            <span className="text-lg font-bold tracking-tight text-slate-900">Taskora</span>
-          </Link>
+          </div>
         </div>
-        <section className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
-          <p className="mt-2 text-sm text-slate-500">{subtitle}</p>
-          <div className="mt-7">{children}</div>
-          <p className="mt-6 border-t border-slate-100 pt-5 text-center text-sm text-slate-500">{footer}</p>
-        </section>
-        <p className="mt-6 text-center text-xs text-slate-400">
-          Built to make student life a little more organized.
-        </p>
-      </div>
+        <p className="auth-note text-[10px] font-medium tracking-[.13em] text-[#819588]">A LITTLE PROGRESS, EVERY DAY</p>
+      </aside>
+      <section className="auth-form-panel">
+        <div className="auth-card">
+          <Link aria-label="Taskora home" className="auth-mobile-brand" to="/">
+            <span className="app-brand-mark"><Compass size={21} /></span>
+            <span className="text-base font-bold tracking-[-0.04em] text-slate-900">Taskora</span>
+          </Link>
+          <p className="eyebrow">Your study space</p>
+          <h1 className="auth-heading mt-3">{title}</h1>
+          <p className="auth-subheading">{subtitle}</p>
+          <div className="mt-8">{children}</div>
+          <p className="mt-7 border-t border-slate-200 pt-5 text-center text-sm text-slate-500">{footer}</p>
+          <p className="mt-7 text-center text-[11px] text-slate-400">Built to make student life a little more organized.</p>
+        </div>
+      </section>
     </main>
   )
 }

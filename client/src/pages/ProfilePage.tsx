@@ -71,13 +71,13 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-teal-700">Account settings</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Profile</h1>
-        <p className="mt-2 text-sm text-slate-500">Manage your personal information and sign-in security.</p>
+      <div className="page-heading">
+        <p className="eyebrow">Account settings</p>
+        <h1 className="page-title">Profile</h1>
+        <p className="page-subtitle">Manage your personal information and sign-in security.</p>
       </div>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="surface-card p-5 sm:p-7">
         <div className="mb-6 flex items-center gap-4 border-b border-slate-100 pb-5">
           <div className="flex size-14 items-center justify-center rounded-full bg-teal-100 text-lg font-bold text-teal-700">
             {user ? initials(user.name) : <UserRound size={23} />}
@@ -107,7 +107,7 @@ export function ProfilePage() {
             </label>
           </div>
           <button
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+            className="primary-button inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
             disabled={isSavingProfile}
             type="submit"
           >
@@ -116,7 +116,7 @@ export function ProfilePage() {
         </form>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <section className="surface-card p-5 sm:p-7">
         <div className="mb-5 flex items-center gap-3">
           <span className="flex size-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
             <KeyRound size={19} />

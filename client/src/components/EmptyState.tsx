@@ -10,7 +10,7 @@ export function EmptyState({
   action?: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-56 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-6 text-center">
+    <div className="empty-state flex min-h-56 flex-col items-center justify-center border border-dashed border-slate-300 px-6 text-center">
       <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-slate-100 text-slate-500">
         <ListTodo aria-hidden="true" size={20} />
       </div>

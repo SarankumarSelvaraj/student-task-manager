@@ -22,8 +22,7 @@ const registerSchema = z
 
 type RegisterValues = z.infer<typeof registerSchema>
 
-const inputClass =
-  'mt-1.5 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-400 focus:ring-4 focus:ring-teal-100'
+const inputClass = 'auth-input mt-1.5 text-sm placeholder:text-slate-400'
 
 export function RegisterPage() {
   const { register: createAccount } = useAuth()
@@ -99,7 +98,7 @@ export function RegisterPage() {
           ) : null}
         </label>
         <button
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700 disabled:opacity-60"
+          className="primary-button flex w-full items-center justify-center gap-2 px-4 py-3 text-sm font-semibold disabled:opacity-60"
           disabled={isSubmitting}
           type="submit"
         >

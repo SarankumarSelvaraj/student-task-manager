@@ -33,7 +33,7 @@ import { getErrorMessage } from '../services/api'
 import type { AnalyticsOverview, DashboardStats, Task } from '../types/api'
 import { formatDate } from '../utils/format'
 
-const chartColors = ['#0f766e', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#f59e0b']
+const chartColors = ['#287147', '#76a85d', '#8aaf9a', '#d39b54', '#c67564', '#7692a4']
 
 function SubjectTooltip({
   active,
@@ -70,7 +70,7 @@ function StatCard({
   tint: string
 }) {
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.02]">
+    <article className="surface-card surface-card-hover stat-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-slate-500">{label}</p>
@@ -175,25 +175,34 @@ export function DashboardPage() {
     { label: 'Overdue', value: stats.overdue, helper: 'Past their due date', Icon: ArrowDownRight, tint: 'bg-rose-50 text-rose-700' },
   ]
   const subjectTaskTotal = analytics.subjectDistribution.reduce((total, item) => total + item.count, 0)
+  const dateLabel = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
 
   return (
-    <div className="space-y-7">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="text-sm font-medium text-teal-700">Your study space</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Good to see you, {user?.name.split(' ')[0]}.
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">Here’s a clear view of what needs your attention.</p>
+    <div className="space-y-6">
+      <section className="dashboard-hero flex flex-col gap-7 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="hero-copy">
+          <p className="hero-kicker">Your week at a glance <span className="mx-2 text-white/35">/</span> {dateLabel}</p>
+          <h1 className="hero-title">Good to see you, {user?.name.split(' ')[0]}.</h1>
+          <p className="hero-description">Make space for the important work. Your study plan is ready when you are.</p>
+          <button className="hero-button mt-6" onClick={() => navigate('/tasks?add=1')} type="button">
+            <Plus size={16} /> Add a task
+          </button>
         </div>
-        <button
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
-          onClick={() => navigate('/tasks?add=1')}
-          type="button"
-        >
-          <Plus size={17} /> Quick add task
-        </button>
-      </div>
+        <div className="hero-actions flex items-center gap-6 self-start lg:self-center">
+          <div className="hero-metric">
+            <p className="hero-metric-label">Completed</p>
+            <p className="hero-metric-value">{stats.completionPercentage}%</p>
+            <div className="mt-3 h-1.5 w-28 overflow-hidden rounded-full bg-white/15">
+              <div className="h-full rounded-full bg-[#d5e89f]" style={{ width: `${stats.completionPercentage}%` }} />
+            </div>
+          </div>
+          <div className="hero-metric">
+            <p className="hero-metric-label">In progress</p>
+            <p className="hero-metric-value">{stats.inProgress}</p>
+            <p className="mt-2 text-[11px] text-[#bdcfbf]">keep your momentum</p>
+          </div>
+        </div>
+      </section>
 
       <section aria-label="Task statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {cards.map(({ label, value, helper, Icon, tint }) => (
@@ -202,7 +211,7 @@ export function DashboardPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.02] sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-semibold text-slate-900">Weekly productivity</h2>
@@ -222,8 +231,8 @@ export function DashboardPage() {
                 <AreaChart data={analytics.weeklyCompletion} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
                   <defs>
                     <linearGradient id="completedFill" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0%" stopColor="#0f766e" stopOpacity={0.2} />
-                      <stop offset="100%" stopColor="#0f766e" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#287147" stopOpacity={0.2} />
+                      <stop offset="100%" stopColor="#287147" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="#eef2f7" strokeDasharray="4 4" vertical={false} />
@@ -241,14 +250,14 @@ export function DashboardPage() {
                     labelFormatter={(value) => formatDate(String(value))}
                     contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
                   />
-                  <Area dataKey="completed" fill="url(#completedFill)" stroke="#0f766e" strokeWidth={2.5} type="monotone" />
+                  <Area dataKey="completed" fill="url(#completedFill)" stroke="#287147" strokeWidth={2.5} type="monotone" />
                 </AreaChart>
               </ResponsiveContainer>
             )}
           </div>
         </article>
 
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.02] sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <div>
             <h2 className="font-semibold text-slate-900">Tasks by subject</h2>
             <p className="mt-1 text-xs text-slate-500">Where your workload is focused</p>
@@ -310,7 +319,7 @@ export function DashboardPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-2">
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.02] sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <div className="mb-2 flex items-center justify-between">
             <div>
               <h2 className="font-semibold text-slate-900">Upcoming deadlines</h2>
@@ -341,7 +350,7 @@ export function DashboardPage() {
           )}
         </article>
 
-        <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.02] sm:p-6">
+        <article className="surface-card p-5 sm:p-6">
           <div className="mb-2 flex items-center justify-between">
             <div>
               <h2 className="font-semibold text-slate-900">Recently added</h2>
