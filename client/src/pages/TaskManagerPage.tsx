@@ -157,14 +157,14 @@ export function TaskManagerPage({ category }: { category: TaskCategory }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="page-heading flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-medium text-teal-700">Your workspace</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
-          <p className="mt-2 text-sm text-slate-500">{subtitle}</p>
+          <p className="eyebrow">Your workspace</p>
+          <h1 className="page-title">{title}</h1>
+          <p className="page-subtitle">{subtitle}</p>
         </div>
         <button
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
+          className="primary-button inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold"
           onClick={openNewForm}
           type="button"
         >
@@ -172,7 +172,7 @@ export function TaskManagerPage({ category }: { category: TaskCategory }) {
         </button>
       </div>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-900/[0.02]">
+      <section className="surface-card p-4">
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_repeat(2,minmax(145px,1fr))_minmax(160px,1fr)_minmax(190px,1fr)]">
           <label className="relative block">
             <Search aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={17} />
@@ -268,10 +268,10 @@ export function TaskManagerPage({ category }: { category: TaskCategory }) {
           </button>
         </div>
       ) : result?.items.length ? (
-        <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-900/[0.02]">
-          <div className="divide-y divide-slate-100">
+        <section className="surface-card overflow-hidden">
+          <div>
             {result.items.map((task) => (
-              <article className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:px-5" key={task._id}>
+              <article className="task-row flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:px-5" key={task._id}>
                 <span
                   className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                     isAssignmentPage ? 'bg-amber-50 text-amber-700' : 'bg-teal-50 text-teal-700'
@@ -379,7 +379,7 @@ export function TaskManagerPage({ category }: { category: TaskCategory }) {
         <EmptyState
           action={
             <button
-              className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+              className="primary-button inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold"
               onClick={openNewForm}
               type="button"
             >

@@ -36,7 +36,12 @@ function App() {
           position="top-right"
           toastOptions={{
             duration: 3500,
-            style: { borderRadius: '12px', fontSize: '14px' },
+            style: {
+              border: '1px solid #dce4dc',
+              borderRadius: '14px',
+              boxShadow: '0 12px 32px rgb(27 49 34 / 10%)',
+              fontSize: '13px',
+            },
           }}
         />
         <Suspense fallback={<LoadingState />}>

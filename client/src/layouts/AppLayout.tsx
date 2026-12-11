@@ -1,32 +1,44 @@
 import {
   BarChart3,
+  BookOpenCheck,
   CalendarDays,
   CheckSquare,
   Compass,
   LayoutDashboard,
   LogOut,
   Menu,
+  Sparkles,
   UserRound,
   X,
 } from 'lucide-react'
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { useAuth } from '../hooks/useAuth'
 import { getErrorMessage } from '../services/api'
 import { initials } from '../utils/format'
 
 const navigation = [
-  { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
+  { to: '/dashboard', label: 'Overview', Icon: LayoutDashboard },
   { to: '/tasks', label: 'My tasks', Icon: CheckSquare },
-  { to: '/assignments', label: 'Assignments', Icon: Compass },
+  { to: '/assignments', label: 'Assignments', Icon: BookOpenCheck },
   { to: '/calendar', label: 'Calendar', Icon: CalendarDays },
-  { to: '/analytics', label: 'Analytics', Icon: BarChart3 },
+  { to: '/analytics', label: 'Progress', Icon: BarChart3 },
 ]
+
+const pageNames: Record<string, string> = {
+  '/dashboard': 'Overview',
+  '/tasks': 'My tasks',
+  '/assignments': 'Assignments',
+  '/calendar': 'Calendar',
+  '/analytics': 'Progress',
+  '/profile': 'Profile settings',
+}
 
 export function AppLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const signOut = async () => {
@@ -40,18 +52,16 @@ export function AppLayout() {
   }
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex h-[76px] items-center gap-3 border-b border-slate-100 px-6">
-        <div className="flex size-10 items-center justify-center rounded-xl bg-teal-600 text-white">
-          <Compass aria-hidden="true" size={22} />
-        </div>
-        <div>
-          <p className="text-sm font-bold tracking-tight text-slate-900">Taskora</p>
-          <p className="text-xs text-slate-500">Student planner</p>
+    <div className="app-sidebar flex h-full flex-col px-4 py-5">
+      <div className="flex items-center gap-3 px-2 py-2">
+        <span className="app-brand-mark"><Compass aria-hidden="true" size={21} strokeWidth={2.2} /></span>
+        <div className="min-w-0">
+          <p className="text-[16px] font-bold tracking-[-0.04em] text-white">Taskora</p>
+          <p className="mt-0.5 text-[10px] font-medium tracking-[0.11em] text-[#96aa9b]">STUDENT PLANNER</p>
         </div>
         <button
           aria-label="Close navigation"
-          className="ml-auto rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden"
+          className="ml-auto rounded-lg p-2 text-[#b9c7bc] hover:bg-white/10 md:hidden"
           onClick={() => setMenuOpen(false)}
           type="button"
         >
@@ -59,96 +69,94 @@ export function AppLayout() {
         </button>
       </div>
 
-      <nav aria-label="Main navigation" className="flex-1 space-y-1 px-3 py-6">
-        <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-          Workspace
-        </p>
+      <div className="mx-2 mt-7 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-3">
+        <div className="flex items-center gap-2 text-[11px] font-semibold text-[#d0dfc2]">
+          <Sparkles size={14} className="text-[#d1e49b]" /> Your learning space
+        </div>
+        <p className="mt-1.5 text-[11px] leading-5 text-[#93a698]">A little progress, every day.</p>
+      </div>
+
+      <nav aria-label="Main navigation" className="mt-8 flex-1 space-y-1">
+        <p className="sidebar-caption mb-3 px-3">Workspace</p>
         {navigation.map(({ to, label, Icon }) => (
           <NavLink
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                isActive
-                  ? 'bg-teal-50 text-teal-700'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`
-            }
+            className={({ isActive }) => `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`}
             key={to}
             onClick={() => setMenuOpen(false)}
             to={to}
           >
             <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
-            {label}
+            <span>{label}</span>
           </NavLink>
         ))}
       </nav>
 
-      <div className="border-t border-slate-100 p-3">
+      <div className="border-t border-white/10 pt-4">
+        <p className="sidebar-caption mb-2 px-3">Account</p>
         <NavLink
-          className={({ isActive }) =>
-            `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-              isActive ? 'bg-teal-50 text-teal-700' : 'text-slate-600 hover:bg-slate-50'
-            }`
-          }
+          className={({ isActive }) => `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`}
           onClick={() => setMenuOpen(false)}
           to="/profile"
         >
           <UserRound aria-hidden="true" size={18} strokeWidth={1.8} />
-          Profile
+          <span>Profile settings</span>
         </NavLink>
-        <div className="mt-4 flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
-            {user ? initials(user.name) : 'ST'}
-          </div>
+        <div className="sidebar-user mt-4 flex items-center gap-3 rounded-2xl p-3">
+          <span className="sidebar-user-avatar">{user ? initials(user.name) : 'ST'}</span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-slate-800">{user?.name}</p>
-            <p className="truncate text-xs text-slate-500">{user?.email}</p>
+            <p className="truncate text-xs font-semibold text-[#f2f6ef]">{user?.name}</p>
+            <p className="mt-0.5 truncate text-[10px] text-[#91a498]">{user?.email}</p>
           </div>
           <button
             aria-label="Log out"
-            className="rounded-lg p-2 text-slate-500 transition hover:bg-white hover:text-rose-600"
+            className="rounded-lg p-2 text-[#a9b9ad] transition hover:bg-white/10 hover:text-white"
             onClick={() => void signOut()}
             title="Log out"
             type="button"
           >
-            <LogOut size={17} />
+            <LogOut size={16} />
           </button>
         </div>
       </div>
     </div>
   )
 
+  const today = new Intl.DateTimeFormat('en', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date())
+  const currentPage = pageNames[location.pathname] ?? 'Workspace'
+
   return (
-    <div className="min-h-screen bg-slate-50">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 md:block">
-        {sidebar}
-      </aside>
+    <div className="app-frame">
+      <aside className="app-sidebar fixed inset-y-0 left-0 z-30 hidden w-[252px] md:block">{sidebar}</aside>
 
       {menuOpen ? (
-        <div className="fixed inset-0 z-40 bg-slate-950/30 md:hidden" onClick={() => setMenuOpen(false)}>
-          <aside className="h-full w-72 shadow-xl" onClick={(event) => event.stopPropagation()}>
-            {sidebar}
-          </aside>
+        <div className="fixed inset-0 z-40 bg-[#0c1911]/55 backdrop-blur-sm md:hidden" onClick={() => setMenuOpen(false)}>
+          <aside className="h-full w-[288px] shadow-2xl" onClick={(event) => event.stopPropagation()}>{sidebar}</aside>
         </div>
       ) : null}
 
-      <div className="md:pl-64">
-        <header className="sticky top-0 z-20 flex h-[68px] items-center border-b border-slate-200 bg-white/90 px-4 backdrop-blur md:hidden">
-          <button
-            aria-label="Open navigation"
-            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
-            onClick={() => setMenuOpen(true)}
-            type="button"
-          >
-            <Menu size={21} />
-          </button>
-          <span className="ml-3 text-sm font-bold text-slate-900">Taskora</span>
-          <span className="ml-auto flex size-8 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
-            {user ? initials(user.name) : 'ST'}
-          </span>
+      <div className="app-main md:pl-[252px]">
+        <header className="app-topbar">
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="Open navigation"
+              className="-ml-2 rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+              onClick={() => setMenuOpen(true)}
+              type="button"
+            >
+              <Menu size={20} />
+            </button>
+            <span className="text-[13px] font-semibold text-slate-800">{currentPage}</span>
+            <span className="hidden h-4 w-px bg-slate-200 sm:block" />
+            <span className="hidden text-xs text-slate-500 sm:block">Your study workspace</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-xs font-medium text-slate-500 sm:block">{today}</span>
+            <span className="sidebar-user-avatar !h-8 !w-8 !rounded-[11px] !bg-[#dce9cd] !text-[#205b3b]">
+              {user ? initials(user.name) : 'ST'}
+            </span>
+          </div>
         </header>
-        <main className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-7 sm:py-8 lg:px-10">
-          <Outlet />
-        </main>
+        <main className="app-main-content"><Outlet /></main>
       </div>
     </div>
   )
