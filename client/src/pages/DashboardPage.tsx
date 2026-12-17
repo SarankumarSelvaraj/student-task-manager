@@ -89,11 +89,10 @@ function TaskLine({ task }: { task: Task }) {
   return (
     <div className="flex items-center gap-3 py-3.5">
       <span
-        className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
-          task.category === 'Assignment'
+        className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${task.category === 'Assignment'
             ? 'bg-amber-50 text-amber-700'
             : 'bg-teal-50 text-teal-700'
-        }`}
+          }`}
       >
         {task.category === 'Assignment' ? <BookOpenCheck size={17} /> : <ListTodo size={17} />}
       </span>
@@ -299,7 +298,7 @@ export function DashboardPage() {
                   </div>
                 </div>
               </div>
-              <ul className="max-h-48 w-36 space-y-2 overflow-y-auto text-xs">
+              <ul className="no-scrollbar max-h-48 w-36 space-y-2 overflow-y-auto text-xs">
                 {analytics.subjectDistribution.map((subject, index) => (
                   <li className="flex items-center gap-2 text-slate-600" key={subject.subject}>
                     <span
